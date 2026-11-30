@@ -458,6 +458,20 @@ async function consultarAutomatica(){
   }
 }
 
+// Extrai a letra de referência da coluna (a, b, c ... l) para ordenar como no demonstrativo.
+// Ex.: "Pagos (c)" -> "c"; "Saldo e = (a+b-c-d)" -> "e"; "Saldo Total l = ..." -> "l".
+// Colunas sem letra vão para o final.
+function letraColuna(coluna){
+  const s = String(coluna ?? "");
+  const m1 = s.match(/^Saldo(?:\s+Total)?\s+([a-z])\s*=/i);
+  if(m1) return m1[1].toLowerCase();
+  const parens = [...s.matchAll(/\(([a-z])\)/gi)];
+  if(parens.length) return parens[parens.length-1][1].toLowerCase();
+  const m2 = s.match(/\b([a-z])\s*=/i);
+  if(m2) return m2[1].toLowerCase();
+  return "~" + s;
+}
+
 function processarDados(lista){
   dadosPorBucket = {}; ordemPorBucket = {}; colunasPorBucket = {};
   BUCKETS.forEach(b=>{ dadosPorBucket[b] = {}; ordemPorBucket[b] = []; colunasPorBucket[b] = []; });
