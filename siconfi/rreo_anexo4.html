@@ -608,6 +608,10 @@ function atualizarKPIs(){
 
 // -------------------- Tabelas --------------------
 
+function formatarRotuloColuna(coluna){
+  return escapeHtml(coluna);
+}
+
 function renderizarCabecalhoBucket(bucket, theadId){
   const tr = $(theadId);
   if(!tr) return;
