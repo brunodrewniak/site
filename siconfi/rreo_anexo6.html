@@ -848,7 +848,7 @@ $("inputJson").addEventListener("change", function(e){
   };
   reader.readAsText(file);
 });
-
+  
 function prepararEImprimir(){
   if(!Object.keys(dadosPorConta).length){ alert("Não há dados carregados para imprimir. Faça uma consulta primeiro."); return; }
   $("printUrl").textContent = $("urlApiTexto").textContent;
