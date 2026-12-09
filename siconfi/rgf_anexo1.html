@@ -356,56 +356,6 @@ API utilizada: <code id="urlApiTexto">https://apidatalake.tesouro.gov.br/ords/cd
 <div class="col-lg-6">
 <div class="card h-100">
 <div class="card-body">
-<h5 class="card-title mb-1">1. Trajetória da DTP em Relação aos Limites da LRF</h5>
-<div class="chart-card-desc mb-2" id="descTrajetoriaDtp">Despesa Total com Pessoal frente aos limites de alerta, prudencial e máximo.</div>
-<div class="chart-box"><canvas id="graficoTrajetoriaDtp"></canvas></div>
-</div>
-</div>
-</div>
-
-<div class="col-lg-6">
-<div class="card h-100">
-<div class="card-body">
-<h5 class="card-title mb-1">2. Evolução Mensal da Despesa com Pessoal</h5>
-<div class="chart-card-desc mb-2">Despesa bruta e despesa líquida nos últimos 12 meses.</div>
-<div class="chart-box"><canvas id="graficoEvolucaoMensal"></canvas></div>
-</div>
-</div>
-</div>
-
-<div class="col-lg-4">
-<div class="card h-100">
-<div class="card-body">
-<h5 class="card-title mb-1">3. Composição da Despesa Bruta</h5>
-<div class="chart-card-desc mb-2">Pessoal ativo, inativo/pensionistas e outras despesas.</div>
-<div class="chart-box chart-box-sm"><canvas id="graficoComposicaoBruta"></canvas></div>
-</div>
-</div>
-</div>
-
-<div class="col-lg-4">
-<div class="card h-100">
-<div class="card-body">
-<h5 class="card-title mb-1">4. Detalhamento do Pessoal Ativo</h5>
-<div class="chart-card-desc mb-2">Vencimentos/Vantagens x Obrigações Patronais.</div>
-<div class="chart-box chart-box-sm"><canvas id="graficoDetalhePessoalAtivo"></canvas></div>
-</div>
-</div>
-</div>
-
-<div class="col-lg-4">
-<div class="card h-100">
-<div class="card-body">
-<h5 class="card-title mb-1">5. Despesas Não Computadas</h5>
-<div class="chart-card-desc mb-2" id="descNaoComputadas">Parcelas excluídas do cálculo (§1º do art. 19 da LRF).</div>
-<div class="chart-box chart-box-sm"><canvas id="graficoDespesasNaoComputadas"></canvas></div>
-</div>
-</div>
-</div>
-
-<div class="col-lg-6">
-<div class="card h-100">
-<div class="card-body">
 <h5 class="card-title mb-1">6. Painel de Limites da LRF (Gauge)</h5>
 <div class="chart-card-desc mb-2" id="descGaugeLimites">DTP atual e as faixas de Alerta, Prudencial e Máximo.</div>
 <div class="gauge-wrap">
@@ -423,9 +373,76 @@ API utilizada: <code id="urlApiTexto">https://apidatalake.tesouro.gov.br/ords/cd
 <div class="col-lg-6">
 <div class="card h-100">
 <div class="card-body">
-<h5 class="card-title mb-1">7. Evolução Mensal da Despesa com Pessoal — Previsão (6 meses)</h5>
-<div class="chart-card-desc mb-2" id="descEvolucaoPrevisao">Linha sólida: valores realizados. Linha tracejada: previsão considerando a tendência e o padrão sazonal de cada mês.</div>
+<h5 class="card-title mb-1">1. Trajetória da DTP em Relação aos Limites da LRF</h5>
+<div class="chart-card-desc mb-2" id="descTrajetoriaDtp">Despesa Total com Pessoal frente aos limites de alerta, prudencial e máximo.</div>
+<div class="chart-box"><canvas id="graficoTrajetoriaDtp"></canvas></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-body">
+<h5 class="card-title mb-1">2. Evolução Mensal da Despesa com Pessoal</h5>
+<div class="chart-card-desc mb-2">Despesa bruta e despesa líquida nos últimos 12 meses.</div>
+<div class="chart-box"><canvas id="graficoEvolucaoMensal"></canvas></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-body">
+<h5 class="card-title mb-1">3. Composição da Despesa Bruta</h5>
+<div class="chart-card-desc mb-2">Pessoal ativo, inativo/pensionistas e outras despesas.</div>
+<div class="chart-box chart-box-sm"><canvas id="graficoComposicaoBruta"></canvas></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-body">
+<h5 class="card-title mb-1">4. Detalhamento do Pessoal Ativo</h5>
+<div class="chart-card-desc mb-2">Vencimentos/Vantagens x Obrigações Patronais.</div>
+<div class="chart-box chart-box-sm"><canvas id="graficoDetalhePessoalAtivo"></canvas></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-body">
+<h5 class="card-title mb-1">5. Despesas Não Computadas</h5>
+<div class="chart-card-desc mb-2" id="descNaoComputadas">Parcelas excluídas do cálculo (§1º do art. 19 da LRF).</div>
+<div class="chart-box chart-box-sm"><canvas id="graficoDespesasNaoComputadas"></canvas></div>
+</div>
+</div>
+</div>
+
+<div class="col-12">
+<div class="card h-100">
+<div class="card-body">
+<h5 class="card-title mb-1">7. Previsão da Despesa com Pessoal e do Índice da LRF — Cenários (6 meses)</h5>
+<div class="chart-card-desc mb-3" id="descEvolucaoPrevisao"></div>
+
+<div class="row g-4">
+<div class="col-lg-6">
+<div class="fw-semibold small mb-1">Despesa líquida mensal — realizada e cenários</div>
 <div class="chart-box chart-box-lg"><canvas id="graficoEvolucaoPrevisao"></canvas></div>
+</div>
+<div class="col-lg-6">
+<div class="fw-semibold small mb-1">Índice projetado (DTP / RCL ajustada) x limites da LRF</div>
+<div class="chart-box chart-box-lg"><canvas id="graficoIndiceCenarios"></canvas></div>
+</div>
+</div>
+
+<div class="table-responsive mt-3" style="max-height:none">
+<table class="table table-bordered table-sm rgf-table">
+<thead class="table-dark"><tr id="trCenariosHeader"></tr></thead>
+<tbody id="tbodyCenarios"></tbody>
+</table>
+</div>
 </div>
 </div>
 </div>
@@ -693,40 +710,6 @@ function preverProximosValores(valores, quantidade){
     previsoes.push(Math.max(intercepto + inclinacao*x, 0));
   }
   return previsoes;
-}
-
-// Calcula, para cada mês do calendário (1-12), um índice sazonal a partir do
-// próprio histórico do ente: quanto aquele mês costuma se desviar da média
-// (ex.: dezembro tende a ficar bem acima da média por causa do 13º salário).
-function calcularIndicesSazonais(colunasMensais, valores){
-  const mediaGeral = valores.reduce((a,b)=>a+b,0) / (valores.length || 1);
-  const indicePorMes = {};
-  colunasMensais.forEach((c, i) => {
-    indicePorMes[c.mes] = mediaGeral ? (valores[i] / mediaGeral) : 1;
-  });
-  return { indicePorMes, mediaGeral };
-}
-
-// Previsão que combina tendência (regressão linear sobre a série
-// dessazonalizada) com o índice sazonal do mês previsto — assim, um mês
-// futuro que caia em dezembro herda o mesmo efeito de 13º salário observado
-// no dezembro do histórico, em vez de simplesmente seguir a reta da tendência.
-function preverComSazonalidade(colunasMensais, valores, mesesFuturos){
-  const { indicePorMes } = calcularIndicesSazonais(colunasMensais, valores);
-
-  const desazonalizado = valores.map((v, i) => {
-    const indice = indicePorMes[colunasMensais[i].mes];
-    return indice ? v / indice : v;
-  });
-
-  const { inclinacao, intercepto } = regressaoLinear(desazonalizado);
-
-  return mesesFuturos.map((m, i) => {
-    const x = valores.length + i;
-    const tendencia = intercepto + inclinacao * x;
-    const indice = indicePorMes[m.mes] !== undefined ? indicePorMes[m.mes] : 1;
-    return Math.max(tendencia * indice, 0);
-  });
 }
 
 const temDados = () => Object.keys(dadosPorConta).length > 0;
@@ -1129,63 +1112,111 @@ function graficoGaugeLimites(){
   });
 }
 
-// 7. Evolução mensal da despesa com pessoal com previsão sazonal para os próximos 6 meses
+// 7. Previsão com cenários: folha crescendo / congelada / reduzindo, com 13º ponderado
+function regLinear(pontos){
+  const n = pontos.length;
+  if(n < 2) return { inclinacao:0, intercepto: n ? pontos[0].y : 0 };
+  const sx = pontos.reduce((a,p)=>a+p.x,0), sy = pontos.reduce((a,p)=>a+p.y,0);
+  const sxy = pontos.reduce((a,p)=>a+p.x*p.y,0), sx2 = pontos.reduce((a,p)=>a+p.x*p.x,0);
+  const den = (n*sx2 - sx*sx) || 1;
+  const inclinacao = (n*sxy - sx*sy) / den;
+  return { inclinacao, intercepto: (sy - inclinacao*sx) / n };
+}
+
+// Separa a folha mensal "normal" do mês de pagamento do 13º (detectado como o mês
+// que destoa fortemente da mediana) e estima o ritmo de crescimento da folha.
+function modeloFolha(colunas, valores){
+  const n = valores.length;
+  const mediana = [...valores].sort((a,b)=>a-b)[Math.floor(n/2)];
+  let p = valores.indexOf(Math.max(...valores));
+  const temDecimo = valores[p] > 1.3 * mediana;
+  const base = valores.slice();
+  if(temDecimo){
+    const demais = valores.map((v,i)=>({x:i,y:v})).filter(pt => pt.x !== p);
+    const r = regLinear(demais);
+    base[p] = r.intercepto + r.inclinacao * p;   // folha "normal" daquele mês, sem o 13º
+  }else{
+    p = -1;
+  }
+  const pontos = de => base.map((v,i)=>({x:i,y:v})).filter(pt => pt.x !== p && pt.x >= de);
+  const nivel = base.slice(-3).reduce((a,b)=>a+b,0) / 3;      // folha mensal atual (média dos 3 últimos meses)
+  const gAno = nivel ? regLinear(pontos(0)).inclinacao / nivel : 0;          // ritmo ao longo do período
+  const gRec = nivel ? regLinear(pontos(Math.max(n-6,0))).inclinacao / nivel : 0; // ritmo dos últimos 6 meses
+  return { base, p, mesPagamento: p >= 0 ? colunas[p].mes : null, nivel, gAno, gRec };
+}
+
+// Previsão mensal para um crescimento mensal g da folha. No mês de pagamento do 13º,
+// soma o 13º = média da folha dos 11 meses anteriores + o próprio mês de pagamento,
+// ou seja, o 13º já reflete a folha maior (ou menor) de cada cenário.
+function preverFolha(modelo, mesesFuturos, g){
+  const baseFut = mesesFuturos.map((_,i) => modelo.nivel * Math.pow(1+g, i+1));
+  const serie = [...modelo.base, ...baseFut];
+  const n = modelo.base.length;
+  return mesesFuturos.map((m,i) => {
+    let decimo = 0;
+    if(modelo.mesPagamento && m.mes === modelo.mesPagamento){
+      const janela = serie.slice(n+i-11, n+i+1);
+      decimo = janela.reduce((a,b)=>a+b,0) / janela.length;
+    }
+    return { total: baseFut[i] + decimo, decimo };
+  });
+}
+
+// % da DTP sobre a RCL ajustada após h meses (janela móvel de 12 meses; RCL mantida)
+function percProjetado(dtpAtual, historico, previsao, rcl, h){
+  const sai = historico.slice(0,h).reduce((a,b)=>a+b,0);
+  const entra = previsao.slice(0,h).reduce((a,b)=>a+b,0);
+  return rcl ? (dtpAtual - sai + entra) / rcl * 100 : 0;
+}
+
 function graficoEvolucaoPrevisao(){
-  const historicoBruta = colunasMensais.map(c => getValor("DespesaComPessoalBruta", c.coluna));
+  const HORIZONTE = 6;
   const historicoLiquida = colunasMensais.map(c => getValor("DespesaComPessoalLiquida", c.coluna));
   const labelsHistorico = colunasMensais.map(c => c.label);
-
-  const ultimoMes = colunasMensais[colunasMensais.length - 1];
-  const mesesFuturos = ultimoMes ? gerarMesesFuturos(ultimoMes.mes, ultimoMes.ano, 6) : [];
-  const labelsFuturos = mesesFuturos.map(m => m.label);
-
-  // Previsão sazonal: reaplica, em cada mês futuro, o índice sazonal do
-  // mesmo mês no histórico (ex.: dezembro puxado pelo 13º salário) sobre a
-  // tendência de crescimento observada nos últimos 12 meses.
-  const previsaoBrutaValores = preverComSazonalidade(colunasMensais, historicoBruta, mesesFuturos);
-  const previsaoLiquidaValores = preverComSazonalidade(colunasMensais, historicoLiquida, mesesFuturos);
-
-  const labels = [...labelsHistorico, ...labelsFuturos];
   const nMeses = labelsHistorico.length;
 
-  // "Real" some após o último mês conhecido; "Previsão" começa exatamente no
-  // último ponto real (para a linha tracejada continuar visualmente a partir dali).
-  const brutaReal = [...historicoBruta, ...Array(6).fill(null)];
-  const brutaPrevisao = [...Array(Math.max(nMeses-1,0)).fill(null), historicoBruta[nMeses-1], ...previsaoBrutaValores];
-  const liquidaReal = [...historicoLiquida, ...Array(6).fill(null)];
-  const liquidaPrevisao = [...Array(Math.max(nMeses-1,0)).fill(null), historicoLiquida[nMeses-1], ...previsaoLiquidaValores];
+  const ultimoMes = colunasMensais[nMeses - 1];
+  const mesesFuturos = ultimoMes ? gerarMesesFuturos(ultimoMes.mes, ultimoMes.ano, HORIZONTE) : [];
+  const labelsFuturos = mesesFuturos.map(m => m.label);
+  const labels = [...labelsHistorico, ...labelsFuturos];
 
-  // Projeção do % da DTP sobre a RCL ajustada daqui a 6 meses: parte do DTP
-  // atual (janela móvel de 12 meses) e substitui os 6 meses mais antigos que
-  // "sairiam" da janela pelos 6 meses previstos que "entrariam" nela.
+  const modelo = modeloFolha(colunasMensais, historicoLiquida);
+  const pct = g => (g*100).toLocaleString("pt-BR",{ minimumFractionDigits:2, maximumFractionDigits:2, signDisplay:"exceptZero" }) + "%/mês";
+  const gCresce = Math.abs(modelo.gAno);
+
+  const cenarios = [
+    { nome:`Ritmo recente, últimos 6 meses (${pct(modelo.gRec)})`, curto:"Ritmo recente", cor:CORES[0], g:modelo.gRec },
+    { nome:`Continua contratando no ritmo do período (${pct(gCresce)})`, curto:"Continua contratando", cor:CORES[3], g:gCresce },
+    { nome:"Para de contratar — folha congelada (0,00%/mês)", curto:"Folha congelada", cor:"#6c757d", g:0 },
+    { nome:`Reduz a folha (${pct(-gCresce)})`, curto:"Reduz a folha", cor:CORES[4], g:-gCresce },
+  ];
+  cenarios.forEach(c => { c.prev = preverFolha(modelo, mesesFuturos, c.g); c.valores = c.prev.map(x => x.total); });
+
   const dtpAtual = getValor("DespesaComPessoalTotal", COL_VALOR);
   const dtpAtualPerc = getValor("DespesaComPessoalTotal", COL_PERC);
   const rclAjustada = getValor("ReceitaCorrenteLiquidaAjustada", COL_VALOR) || (dtpAtualPerc ? dtpAtual/(dtpAtualPerc/100) : 0);
-  const somaMesesQueSaem = historicoLiquida.slice(0, 6).reduce((a,b)=>a+b, 0);
-  const somaMesesPrevistos = previsaoLiquidaValores.reduce((a,b)=>a+b, 0);
-  const dtpProjetado = dtpAtual - somaMesesQueSaem + somaMesesPrevistos;
-  const dtpProjetadoPerc = rclAjustada ? (dtpProjetado / rclAjustada * 100) : 0;
-
   const alertaPerc = getValor("LimiteDeAlertaDespesaComPessoalTotal", COL_PERC);
   const prudencialPerc = getValor("LimitePrudencialDespesaComPessoalTotal", COL_PERC);
   const maximoPerc = getValor("LimiteMaximoDespesaComPessoalTotal", COL_PERC);
-  const situacaoProjetada = situacaoLimite(dtpProjetadoPerc, alertaPerc, prudencialPerc, maximoPerc);
 
-  const ultimoRotuloFuturo = labelsFuturos[labelsFuturos.length - 1] || "";
-  $("descEvolucaoPrevisao").innerHTML = `Linha sólida: valores realizados. Linha tracejada: previsão considerando a tendência e o padrão sazonal de cada mês (ex.: 13º salário em dezembro). <strong>Projeção da DTP em ${ultimoRotuloFuturo}: ${percent(dtpProjetadoPerc)} da RCL ajustada</strong> (situação projetada: ${situacaoProjetada.texto}).`;
+  cenarios.forEach(c => {
+    c.perc = mesesFuturos.map((_,i) => percProjetado(dtpAtual, historicoLiquida, c.valores, rclAjustada, i+1));
+  });
+
+  // ---- Gráfico 7a: despesa líquida mensal ----
+  const datasets = [
+    { label:"Despesa Líquida (realizada)", data:[...historicoLiquida, ...Array(HORIZONTE).fill(null)], borderColor:"#212529", backgroundColor:"#212529", tension:.25, spanGaps:false }
+  ];
+  cenarios.forEach(c => datasets.push({
+    label:c.nome,
+    data:[...Array(Math.max(nMeses-1,0)).fill(null), historicoLiquida[nMeses-1], ...c.valores],
+    borderColor:c.cor, backgroundColor:c.cor, borderDash:[6,4], pointStyle:"triangle", tension:.15, spanGaps:false
+  }));
 
   destruirGrafico("evolucaoPrevisao");
   graficos.evolucaoPrevisao = new Chart($("graficoEvolucaoPrevisao"), {
     type: "line",
-    data: {
-      labels,
-      datasets: [
-        { label:"Despesa Bruta (realizada)", data: brutaReal, borderColor: CORES[0], backgroundColor: CORES[0], tension:.25, spanGaps:false },
-        { label:"Despesa Bruta (previsão)", data: brutaPrevisao, borderColor: CORES[0], backgroundColor: CORES[0], borderDash:[6,4], pointStyle:"triangle", tension:.15, spanGaps:false },
-        { label:"Despesa Líquida (realizada)", data: liquidaReal, borderColor: CORES[4], backgroundColor: CORES[4], tension:.25, spanGaps:false },
-        { label:"Despesa Líquida (previsão)", data: liquidaPrevisao, borderColor: CORES[4], backgroundColor: CORES[4], borderDash:[6,4], pointStyle:"triangle", tension:.15, spanGaps:false },
-      ]
-    },
+    data: { labels, datasets },
     options: {
       responsive:true, maintainAspectRatio:false,
       plugins:{
@@ -1196,6 +1227,51 @@ function graficoEvolucaoPrevisao(){
       scales:{ y:{ ticks:{ callback: v => moedaCompacta(v) } } }
     }
   });
+
+  // ---- Gráfico 7b: índice projetado x limites ----
+  const labelsIndice = [ultimoMes ? ultimoMes.label : "Atual", ...labelsFuturos];
+  const linhaLim = (nome, valor, cor) => ({ label:`${nome} (${percent(valor)})`, data: labelsIndice.map(() => valor), borderColor:cor, backgroundColor:cor, borderWidth:1.5, borderDash:[2,3], pointRadius:0 });
+  destruirGrafico("indiceCenarios");
+  graficos.indiceCenarios = new Chart($("graficoIndiceCenarios"), {
+    type: "line",
+    data: { labels: labelsIndice, datasets: [
+      ...cenarios.map(c => ({ label:c.nome, data:[dtpAtualPerc, ...c.perc], borderColor:c.cor, backgroundColor:c.cor, tension:.15 })),
+      linhaLim("Alerta", alertaPerc, "#c9a300"),
+      linhaLim("Prudencial", prudencialPerc, CORES[6]),
+      linhaLim("Máximo", maximoPerc, "#7a0f1b"),
+    ] },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{ position:"bottom", labels:{ boxWidth:14, font:{size:10} } },
+        agulhaGauge:false,
+        tooltip:{ callbacks:{ label: ctx => `${ctx.dataset.label}: ${percent(ctx.raw)}` } }
+      },
+      scales:{ y:{ ticks:{ callback: v => percent(v) } } }
+    }
+  });
+
+  // ---- Tabelas de valores previstos ----
+  const cabecalho = `<th style="min-width:300px">Cenário</th>` + labelsFuturos.map(l => `<th class="valor">${l}</th>`).join("");
+  $("trCenariosHeader").innerHTML = cabecalho;
+  const secao = t => `<tr class="nivel-0"><td colspan="${HORIZONTE+1}">${t}</td></tr>`;
+  const bolinha = c => `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.cor};margin-right:6px"></span>`;
+  const corSit = p => ({ verde:"#198754", amarelo:"#c9a300", laranja:"#fd7e14", vermelho:"#dc3545", secondary:"#6c757d" }[situacaoLimite(p, alertaPerc, prudencialPerc, maximoPerc).classe]);
+
+  const linhasValor = cenarios.map(c => `<tr><td class="conta-nome">${bolinha(c)}${escapeHtml(c.nome)}</td>` +
+    c.prev.map(x => `<td class="valor">${moeda(x.total)}${x.decimo ? `<br><span class="small-muted">inclui 13º: ${moeda(x.decimo)}</span>` : ""}</td>`).join("") + `</tr>`).join("");
+  const linhasPerc = cenarios.map(c => `<tr><td class="conta-nome">${bolinha(c)}${escapeHtml(c.nome)}</td>` +
+    c.perc.map(pp => `<td class="valor" style="color:${corSit(pp)};font-weight:600">${percent(pp)}</td>`).join("") + `</tr>`).join("");
+
+  $("tbodyCenarios").innerHTML =
+    secao("Despesa líquida mensal prevista (R$)") + linhasValor +
+    secao("Índice previsto — DTP / RCL ajustada (%)") + linhasPerc +
+    `<tr><td class="conta-nome">Limites: Alerta / Prudencial / Máximo</td><td class="valor" colspan="${HORIZONTE}">${percent(alertaPerc)} / ${percent(prudencialPerc)} / ${percent(maximoPerc)} — índice atual: ${percent(dtpAtualPerc)}</td></tr>`;
+
+  const ultimoRotulo = labelsFuturos[labelsFuturos.length - 1] || "";
+  $("descEvolucaoPrevisao").innerHTML = `Índice atual: <strong>${percent(dtpAtualPerc)}</strong>. Em ${ultimoRotulo}: ` +
+    cenarios.map(c => `${c.curto} <strong>${percent(c.perc[HORIZONTE-1] || 0)}</strong>`).join(" · ") +
+    (modelo.mesPagamento ? `. O 13º é previsto no mês de pagamento (${MESES_COMPLETOS[modelo.mesPagamento-1]}) como a média da folha dos 11 meses anteriores + o mês de pagamento, em cada cenário.` : ".");
 }
 
 // 3. Composição da despesa bruta
