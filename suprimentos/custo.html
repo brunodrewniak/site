@@ -460,29 +460,60 @@ function ccExtrairCodigo(raw) {
 }
 function processarCentrosCusto(rows) {
   ccMap = new Map();
+  ccByClassif = new Map();
+
   rows.forEach(r => {
     const codigo = String(getCol(r, ['Código', 'Codigo', 'Cód.', 'Cod'])).trim().replace(/\.0+$/, '');
-    if (!codigo) return;
+    const classificacao = String(getCol(r, ['Centro de Custo - Classificação', 'Classificação', 'Classificacao'])).trim();
+    const descricao = String(getCol(r, ['Descrição', 'Descricao'])).trim();
+    const nivel = String(getCol(r, ['Nível', 'Nivel'])).trim();
+    const status = String(getCol(r, ['Status', 'Situação'])).trim();
     const ano = parseInt(getCol(r, ['Ano']), 10) || 0;
-    const ant = ccMap.get(codigo);
-    if (ant && ant.ano > ano) return;
-    ccMap.set(codigo, {
-      codigo, ano,
-      classificacao: String(getCol(r, ['Classificação', 'Classificacao'])).trim(),
-      descricao: String(getCol(r, ['Descrição', 'Descricao'])).trim(),
-      nivel: String(getCol(r, ['Nível', 'Nivel'])).trim(),
-      status: String(getCol(r, ['Status', 'Situação'])).trim()
-    });
+
+    if (!codigo && !classificacao) return;
+
+    const item = { codigo, ano, classificacao, descricao, nivel, status };
+
+    if (codigo) {
+      const ant = ccMap.get(codigo);
+      if (!ant || ant.ano <= ano) ccMap.set(codigo, item);
+    }
+    if (classificacao) {
+      const antC = ccByClassif.get(classificacao);
+      if (!antC || antC.ano <= ano) ccByClassif.set(classificacao, item);
+    }
   });
 }
 // Resolve o valor bruto da coluna "CNPJ / C. Custo" em classificação + descrição.
 function resolverCC(raw) {
   const bruto = String(raw ?? '').trim();
-  const info = ccMap.get(ccExtrairCodigo(bruto));
-  if (!info) return { key: bruto || 'Não informado', classif: '', desc: '', label: bruto || 'Não informado', busca: normBusca(bruto), achou: false };
+  const codExtraido = ccExtrairCodigo(bruto);
+  const info =
+    (codExtraido && ccMap.get(codExtraido)) ||
+    ccMap.get(bruto) ||
+    ccByClassif.get(bruto) ||
+    null;
+
+  if (!info) {
+    return {
+      key: bruto || 'Não informado',
+      classif: '',
+      desc: '',
+      label: bruto || 'Não informado',
+      busca: normBusca(bruto),
+      achou: false
+    };
+  }
+
   const label = [info.classificacao, info.descricao].filter(Boolean).join(' · ') || bruto;
-  return { key: 'CC' + info.codigo, classif: info.classificacao, desc: info.descricao, label,
-           busca: normBusca(`${info.classificacao} ${info.descricao} ${info.codigo} ${bruto}`), achou: true };
+  return {
+    key: 'CC' + (info.codigo || info.classificacao),
+    classif: info.classificacao,
+    desc: info.descricao,
+    label,
+    busca: normBusca(`${info.classificacao} ${info.descricao} ${info.codigo} ${bruto}`),
+    achou: true
+  };
 }
 function ccHtml(m) {
   if (!m.ccAchou) return esc(m.cnpjCentroCusto || '-');
@@ -770,9 +801,20 @@ function reconstruirListaCC() {
   consumoCCLista = [...mapa.values()].sort((a, b) => (a.classif || '\uffff' + a.label).localeCompare(b.classif || '\uffff' + b.label, 'pt-BR', { numeric: true }));
 }
 function ccFiltrados() {
-  const toks = normBusca($('consumoCCBusca').value).split(/\s+/).filter(Boolean);
+  const rawTermo = $('consumoCCBusca').value.trim();
+  if (!rawTermo) return consumoCCLista;
+  // Se digitar uma classificação hierárquica (ex.: 02.001.001), casa com ela e seus subníveis
+  if (/^\d+(?:\.\d+)+\.?$/.test(rawTermo)) {
+    const prefixo = rawTermo.replace(/\.+$/, '');
+    const porClass = consumoCCLista.filter(
+      c => c.classif && (c.classif === prefixo || c.classif.startsWith(prefixo + '.'))
+    );
+    if (porClass.length) return porClass;
+  }
+  const toks = normBusca(rawTermo).split(/\s+/).filter(Boolean);
   return toks.length ? consumoCCLista.filter(c => toks.every(t => c.busca.includes(t))) : consumoCCLista;
 }
+
 function popularConsumoCC(reconstruir = true) {
   if (reconstruir) reconstruirListaCC();
   const sel = $('consumoCC'), atual = sel.value || 'ALL', lista = ccFiltrados();
