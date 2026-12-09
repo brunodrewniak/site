@@ -194,7 +194,7 @@ table.est.ajustada thead th { white-space: normal; line-height: 1.15; vertical-a
   <div class="container topbar-inner">
     <div class="brand">
       <div class="brand-icon"><i class="bi bi-boxes"></i></div>
-      <div class="brand-txt"><strong>Estoque </strong><small id="currentDateDisplay"></small></div>
+      <div class="brand-txt"><strong>Estoque </strong></div>
     </div>
 
     <nav class="topnav" aria-label="Navegação principal">
@@ -206,8 +206,7 @@ table.est.ajustada thead th { white-space: normal; line-height: 1.15; vertical-a
       </button>
     </nav>
 
-    <div class="topo-acoes">
-      <small class="topo-sync d-none d-xxl-inline" id="lastSyncLabel"></small>
+    <div class="topo-acoes">     
       <select id="globalDepotSelect" class="form-select form-select-sm fw-semibold" aria-label="Filtrar depósito">
         <option value="ALL">🌐 Todos os depósitos</option>
       </select>
@@ -380,7 +379,7 @@ table.est.ajustada thead th { white-space: normal; line-height: 1.15; vertical-a
       </div>
 
     </main>
-    <footer class="rodape py-3 text-center">Estoque — Campo Largo/PR | Consumo médio por centro de custo</footer>
+    <footer class="rodape py-3 text-center">Data: <small id="currentDateDisplay"></small> | Status: <small class="topo-sync d-none d-xxl-inline" id="lastSyncLabel"></small> <br> Estoque — Campo Largo/PR | Consumo médio por centro de custo</footer>
   </div>
 </div>
 
