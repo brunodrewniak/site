@@ -179,7 +179,7 @@ async function lerPdf(arrayBuffer) {
 // Percorre o texto mantendo o contexto atual de Empenho e Centro de Custo
 function extrairRegistros(textoBruto) {
     const texto = textoBruto.normalize('NFC');
-    const re = /liquidar\s+o\s+empenho\s+(\d+)\s*\/\s*(\d{4})|Centro\s+de\s+Custo:\s*([\d.]+)|Funcion[áa]rio\s*\/\s*Verba:\s*(\d+\s*\/\s*\d+)\s*-\s*(\d+)\s*Local\s+de\s+Trabalho:\s*(\d+)/gi;
+    const re = /liquidar\s+o\s+empenho\s+(\d+)\s*\/\s*(\d{4})|Centro\s+de\s+Custo:\s*([\d.]+)|Funcion[áa]rio\s*\/\s*Verba:\s*(\d+\s*\/\s*\d+)\s*[-–—]?\s*(\d+)\s*Local\s+de\s+Trabalho:\s*(\d+)/gi;
 
     const brutos = [];
     let empenho = null;
