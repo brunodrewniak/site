@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel Geral de Acompanhamento | Secretaria Municipal da Fazenda - Campo Largo</title>
-  
+
 <!-- Bootstrap 5 & Icons (mesmo conjunto do despesas.html) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -1118,9 +1118,9 @@ let HOJE_ANT = null;   // última leitura do dia { dia, t }
 function somarDia(lista){
   const t = somar(lista);
   t.lista = lista;
-  t.nEmp = lista.filter(i=>numero(i.valorEmpenhado)>0).length;
-  t.nLiq = lista.filter(i=>numero(i.valorLiquidado)>0).length;
-  t.nPag = lista.filter(i=>numero(i.valorPago)>0).length;
+  t.nEmp = lista.filter(i=>Math.abs(numero(i.valorEmpenhado))>=0.005).length;
+  t.nLiq = lista.filter(i=>Math.abs(numero(i.valorLiquidado))>=0.005).length;
+  t.nPag = lista.filter(i=>Math.abs(numero(i.valorPago))>=0.005).length;
   return t;
 }
 function tremerTela(){ const a = $('app'); a.classList.remove('tremer'); void a.offsetWidth; a.classList.add('tremer'); }
@@ -1182,9 +1182,9 @@ async function atualizarHoje(){
    ===================================================== */
 const MODAL_FILTROS = {
   todos: { titulo:'Registros do dia', col:null,             cor:'--c-orc', regra:'todos os registros' },
-  emp:   { titulo:'Empenhado hoje',   col:'valorEmpenhado', cor:'--c-emp', regra:'com valor empenhado' },
-  liq:   { titulo:'Liquidado hoje',   col:'valorLiquidado', cor:'--c-liq', regra:'com valor liquidado' },
-  pago:  { titulo:'Pago hoje',        col:'valorPago',      cor:'--c-pag', regra:'com valor pago' }
+  emp:   { titulo:'Empenhado hoje',   col:'valorEmpenhado', cor:'--c-emp', regra:'com valor empenhado (líquido de anulações)' },
+  liq:   { titulo:'Liquidado hoje',   col:'valorLiquidado', cor:'--c-liq', regra:'com valor liquidado (líquido de estornos)' },
+  pago:  { titulo:'Pago hoje',        col:'valorPago',      cor:'--c-pag', regra:'com valor pago (líquido de estornos)' }
 };
 const MODAL_MAX_LINHAS = 1500, MODAL_OCIOSO_S = 120;   // TV: fecha sozinho após 2 min sem uso
 let MODAL = { f:null, busca:'', ocioso:null };
@@ -1205,11 +1205,11 @@ function renderModal(){
   const box = $('modalBox'); box.style.setProperty('--c', 'var('+f.cor+')');
   $('mTitulo').textContent = (historico() ? f.titulo.replace(' hoje',' no dia') : f.titulo)+' · '+(HOJE_ANT ? HOJE_ANT.dia : dataBR(dataRef()));
   const lista = (HOJE_ANT && HOJE_ANT.t.lista) || [];
-  let linhas = lista.filter(i => !f.col || numero(i[f.col]) > 0);
+  let linhas = lista.filter(i => !f.col || Math.abs(numero(i[f.col])) >= 0.005);
   const q = normTxt(MODAL.busca);
   const base = linhas.length;
   if(q) linhas = linhas.filter(i => normTxt([mUnidade(i), mFonte(i), mDoc(i), i.nomeCredor].join(' ')).includes(q));
-  linhas.sort((a,b) => f.col ? numero(b[f.col]) - numero(a[f.col]) : numero(b.valorEmpenhado) - numero(a.valorEmpenhado));
+  linhas.sort((a,b) => f.col ? Math.abs(numero(b[f.col])) - Math.abs(numero(a[f.col])) : numero(b.valorEmpenhado) - numero(a.valorEmpenhado));
   const tot = { e:0, a:0, l:0, p:0 };
   linhas.forEach(i => { tot.e += numero(i.valorEmpenhado); tot.a += numero(i.valorAnulado); tot.l += numero(i.valorLiquidado); tot.p += numero(i.valorPago); });
   $('mRes').textContent = `${linhas.length.toLocaleString('pt-BR')}${q ? ' de '+base.toLocaleString('pt-BR') : ''} registro(s) · ${f.regra}`;
