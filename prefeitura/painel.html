@@ -1116,15 +1116,11 @@ const HOJE_CAMPOS = [
 let HOJE_ANT = null;   // última leitura do dia { dia, t }
 
 function somarDia(lista){
-  /*const t = somar(lista);
+  const t = somar(lista);
   t.lista = lista;
   t.nEmp = lista.filter(i=>numero(i.valorEmpenhado)>0).length;
   t.nLiq = lista.filter(i=>numero(i.valorLiquidado)>0).length;
-  t.nPag = lista.filter(i=>numero(i.valorPago)>0).length; ANTIGO*/
-  const nz = c => lista.filter(i => Math.abs(numero(i[c])) >= 0.005).length;
-  t.nEmp = nz('valorEmpenhado');
-  t.nLiq = nz('valorLiquidado');
-  t.nPag = nz('valorPago');
+  t.nPag = lista.filter(i=>numero(i.valorPago)>0).length;
   return t;
 }
 function tremerTela(){ const a = $('app'); a.classList.remove('tremer'); void a.offsetWidth; a.classList.add('tremer'); }
@@ -1187,7 +1183,7 @@ async function atualizarHoje(){
 const MODAL_FILTROS = {
   todos: { titulo:'Registros do dia', col:null,             cor:'--c-orc', regra:'todos os registros' },
   emp:   { titulo:'Empenhado hoje',   col:'valorEmpenhado', cor:'--c-emp', regra:'com valor empenhado' },
-  liq:   { titulo:'Liquidado hoje',   col:'valorLiquidado', cor:'--c-liq', regra:'com valor liquidado (líquido de estornos)' },
+  liq:   { titulo:'Liquidado hoje',   col:'valorLiquidado', cor:'--c-liq', regra:'com valor liquidado' },
   pago:  { titulo:'Pago hoje',        col:'valorPago',      cor:'--c-pag', regra:'com valor pago' }
 };
 const MODAL_MAX_LINHAS = 1500, MODAL_OCIOSO_S = 120;   // TV: fecha sozinho após 2 min sem uso
@@ -1209,8 +1205,7 @@ function renderModal(){
   const box = $('modalBox'); box.style.setProperty('--c', 'var('+f.cor+')');
   $('mTitulo').textContent = (historico() ? f.titulo.replace(' hoje',' no dia') : f.titulo)+' · '+(HOJE_ANT ? HOJE_ANT.dia : dataBR(dataRef()));
   const lista = (HOJE_ANT && HOJE_ANT.t.lista) || [];
-  /* let linhas = lista.filter(i => !f.col || numero(i[f.col]) > 0); ANTIGO*/
-  let linhas = lista.filter(i => !f.col || Math.abs(numero(i[f.col])) >= 0.005);
+  let linhas = lista.filter(i => !f.col || numero(i[f.col]) > 0);
   const q = normTxt(MODAL.busca);
   const base = linhas.length;
   if(q) linhas = linhas.filter(i => normTxt([mUnidade(i), mFonte(i), mDoc(i), i.nomeCredor].join(' ')).includes(q));
