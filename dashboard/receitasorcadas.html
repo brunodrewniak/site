@@ -7,7 +7,7 @@
 
 <!-- Favicon: bi-piggy-bank -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='%230d6efd' viewBox='0 0 16 16'><path d='M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1a5 5 0 0 1 5 5v1.5a.5.5 0 0 1-.5.5h-.5a2.5 2.5 0 0 1-2.5-2.5V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v.5A2.5 2.5 0 0 1 0 9V7.5A5 5 0 0 1 5 0m11 7.5a.5.5 0 0 1 .5.5v1a2.5 2.5 0 0 1-2.5 2.5H14v2a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5V14H9v1.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5V14H4v1.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5V13.882A2.5 2.5 0 0 1 0 11.5V9a.5.5 0 0 1 .5-.5h.5A3.5 3.5 0 0 0 4.5 5H5a2 2 0 0 1 2 2v1h2V7a2 2 0 0 1 2-2h.5a3.5 3.5 0 0 0 3.5 3.5z'/></svg>">
-  
+
 <!-- Bootstrap 5 & Icons -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -30,15 +30,15 @@ body { background: var(--fundo); font-family: system-ui, -apple-system, "Segoe U
 .kpi .valor { font-size: 1.5rem; font-weight: 700; color: var(--roxo-escuro); }
 .chart-box { height: 360px; position: relative; }
 .table-responsive { max-height: 600px; }
-.table thead th { 
-  position: sticky; 
-  top: 0; 
-  z-index: 2; 
-  cursor: pointer; 
-  user-select: none; 
-  background-color: var(--roxo-escuro) !important; 
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--roxo-escuro) !important;
   color: #fff;
-  white-space: nowrap; /* Impede a quebra de linha no cabeçalho */
+  white-space: nowrap;
 }
 .table thead th:hover { background-color: var(--roxo-primario) !important; }
 .status { font-size: .92rem; }
@@ -48,6 +48,71 @@ body { background: var(--fundo); font-family: system-ui, -apple-system, "Segoe U
 .btn-outline-roxo { border-color: var(--roxo-primario); color: var(--roxo-primario); }
 .btn-outline-roxo:hover { background-color: var(--roxo-primario); color: white; }
 .badge-roxo { background-color: var(--roxo-primario); color: white; }
+
+/* Filtro Multi-Seleção */
+.filtro-multi { position: relative; }
+.filtro-multi-btn {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  height: 38px;
+}
+.filtro-multi-btn:focus {
+  border-color: var(--roxo-primario);
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25);
+}
+.filtro-multi-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+}
+.filtro-multi-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.15);
+  border-radius: 0.375rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  padding: 0.75rem;
+  margin-top: 2px;
+  min-width: 320px;
+}
+.filtro-multi-menu.show { display: block; }
+.filtro-multi-acoes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #dee2e6;
+}
+.filtro-multi-acoes a { text-decoration: none; color: var(--roxo-primario); }
+.filtro-multi-acoes a:hover { text-decoration: underline; }
+.filtro-multi-lista { max-height: 220px; overflow-y: auto; }
+.filtro-multi-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.filtro-multi-item label { cursor: pointer; line-height: 1.2; }
+.filtro-multi-item .form-check-input:checked { background-color: var(--roxo-primario); border-color: var(--roxo-primario); }
+.filtro-vazio { font-size: .85rem; color: #6c757d; padding: .25rem 0; }
 </style>
 </head>
 
@@ -88,14 +153,32 @@ Aguardando consulta...
 
 <div class="row g-3">
 
-<div class="col-md-4">
+<div class="col-md-3">
 <label class="form-label fw-semibold">Data Final</label>
 <input type="date" id="dataFinal" class="form-control" value="2026-12-31">
 </div>
 
-<div class="col-md-7">
+<div class="col-md-4">
+  <label class="form-label fw-semibold">Entidade</label>
+  <div class="dropdown filtro-multi">
+    <button type="button" class="filtro-multi-btn" id="btnFiltroEntidade">
+      <span class="filtro-multi-label" id="labelFiltroEntidade">Todas</span>
+      <i class="bi bi-caret-down-fill small"></i>
+    </button>
+    <div class="filtro-multi-menu" id="menuFiltroEntidade">
+      <input type="text" class="form-control form-control-sm mb-2" id="buscaFiltroEntidade" placeholder="Buscar entidade...">
+      <div class="filtro-multi-acoes">
+        <a href="#" id="linkTodasEntidade">Selecionar todas</a>
+        <a href="#" id="linkLimparEntidade">Limpar</a>
+      </div>
+      <div class="filtro-multi-lista" id="listaFiltroEntidade"></div>
+    </div>
+  </div>
+</div>
+
+<div class="col-md-4">
 <label class="form-label fw-semibold">Buscar por Descrição</label>
-<input type="text" id="filtroTexto" class="form-control" placeholder="Digite para filtrar por código ou descrição da conta...">
+<input type="text" id="filtroTexto" class="form-control" placeholder="Código ou descrição da conta...">
 </div>
 
 <div class="col-md-1 d-flex align-items-end">
@@ -137,16 +220,17 @@ API utilizada: <code>campolargo.atende.net/api/WCPDadosAbertos/receitasOrcadas</
     <div class="text-muted small">Total Orçado</div><div id="totalOrcado" class="valor">R$ 0,00</div>
     <div class="small-muted mt-1">Receitas Brutas − Deduções</div>
   </div></div></div>
-  <div class="col-md-3"><div class="card kpi h-100" ><div class="card-body">
+  <div class="col-md-3"><div class="card kpi h-100"><div class="card-body">
     <div class="text-muted small">Receitas Brutas</div><div id="totalReceitasBrutas" class="valor">R$ 0,00</div>
     <div class="small-muted mt-1">Contas iniciadas com 4</div>
   </div></div></div>
-  <div class="col-md-3"><div class="card kpi h-100" ><div class="card-body">
+  <div class="col-md-3"><div class="card kpi h-100"><div class="card-body">
     <div class="text-muted small">Deduções da Receita</div><div id="totalDeducoesReceita" class="valor">R$ 0,00</div>
     <div class="small-muted mt-1">Contas iniciadas com 9</div>
   </div></div></div>
-  <div class="col-md-3"><div class="card h-100" ><div class="card-body">
+  <div class="col-md-3"><div class="card kpi h-100"><div class="card-body">
     <div class="text-muted small">Total de Contas</div><div id="totalContas" class="valor">0</div>
+    <div class="small-muted mt-1"><span id="totalEntidades">0</span> entidade(s)</div>
   </div></div></div>
 </section>
 
@@ -177,6 +261,7 @@ API utilizada: <code>campolargo.atende.net/api/WCPDadosAbertos/receitasOrcadas</
 <table class="table table-hover table-sm align-middle">
 <thead>
 <tr>
+<th onclick="ordenarPor('entidadeNome')">Entidade <i id="icon-entidadeNome" class="bi bi-arrow-down-up small"></i></th>
 <th onclick="ordenarPor('contaCodigo')">Código Conta <i id="icon-contaCodigo" class="bi bi-arrow-down-up small"></i></th>
 <th onclick="ordenarPor('contaDescricao')">Descrição da Conta <i id="icon-contaDescricao" class="bi bi-arrow-down-up small"></i></th>
 <th onclick="ordenarPor('valorOrcado')">Valor Orçado <i id="icon-valorOrcado" class="bi bi-arrow-down-up small"></i></th>
@@ -207,6 +292,10 @@ const API_URL = "https://campolargo.atende.net/api/WCPDadosAbertos/receitasOrcad
 let dados = [];
 let dadosFiltrados = [];
 let grafico = null;
+
+// Entidades (campo entidadeNome do JSON) e seleção atual do filtro
+let entidadesDisponiveis = [];
+let entidadesSelecionadas = new Set();
 
 // Controle de ordenação da tabela
 let colunaOrdenacao = "";
@@ -267,6 +356,94 @@ function mostrarLoading(sim){
   $("loading").classList.toggle("d-none",!sim);
 }
 
+/* ---------- Filtro multi-seleção de Entidade ---------- */
+
+function inicializarFiltroEntidade() {
+  $("btnFiltroEntidade").addEventListener("click", (e) => {
+    e.stopPropagation();
+    $("menuFiltroEntidade").classList.toggle("show");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#menuFiltroEntidade") && !e.target.closest("#btnFiltroEntidade")) {
+      $("menuFiltroEntidade").classList.remove("show");
+    }
+  });
+
+  $("buscaFiltroEntidade").addEventListener("input", (e) => {
+    const termo = e.target.value.toLowerCase();
+    document.querySelectorAll("#listaFiltroEntidade .filtro-multi-item").forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(termo) ? "flex" : "none";
+    });
+  });
+
+  $("linkTodasEntidade").addEventListener("click", (e) => {
+    e.preventDefault();
+    entidadesSelecionadas = new Set(entidadesDisponiveis);
+    document.querySelectorAll(".chk-entidade").forEach(chk => chk.checked = true);
+    atualizarDashboard();
+  });
+
+  $("linkLimparEntidade").addEventListener("click", (e) => {
+    e.preventDefault();
+    entidadesSelecionadas.clear();
+    document.querySelectorAll(".chk-entidade").forEach(chk => chk.checked = false);
+    atualizarDashboard();
+  });
+
+  $("listaFiltroEntidade").addEventListener("change", (e) => {
+    if (e.target.classList.contains("chk-entidade")) {
+      const nome = e.target.dataset.nome;
+      if (e.target.checked) entidadesSelecionadas.add(nome);
+      else entidadesSelecionadas.delete(nome);
+      atualizarDashboard();
+    }
+  });
+}
+
+// Reconstrói a lista de opções a partir dos nomes de entidade presentes nos dados
+function renderizarFiltroEntidade() {
+  entidadesDisponiveis = [...new Set(dados.map(d => d.entidadeNome).filter(n => n !== ""))]
+    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+  // descarta seleções que não existem mais nos dados
+  entidadesSelecionadas = new Set([...entidadesSelecionadas].filter(n => entidadesDisponiveis.includes(n)));
+
+  const lista = $("listaFiltroEntidade");
+  if (!entidadesDisponiveis.length) {
+    lista.innerHTML = '<div class="filtro-vazio">Nenhuma entidade encontrada.</div>';
+    return;
+  }
+
+  lista.innerHTML = entidadesDisponiveis.map((nome, i) => `
+    <div class="filtro-multi-item">
+      <input type="checkbox" class="form-check-input chk-entidade" id="chk_ent_${i}"
+             data-nome="${escapeHtml(nome)}" ${entidadesSelecionadas.has(nome) ? "checked" : ""}>
+      <label for="chk_ent_${i}">${escapeHtml(nome)}</label>
+    </div>
+  `).join("");
+
+  $("buscaFiltroEntidade").value = "";
+}
+
+function atualizarLabelEntidade() {
+  const label = $("labelFiltroEntidade");
+  const qtd = entidadesSelecionadas.size;
+
+  if (qtd === 0 || qtd === entidadesDisponiveis.length) {
+    label.textContent = "Todas";
+    label.title = "";
+  } else if (qtd === 1) {
+    label.textContent = [...entidadesSelecionadas][0];
+    label.title = label.textContent;
+  } else {
+    label.textContent = `${qtd} selecionadas`;
+    label.title = [...entidadesSelecionadas].join("\n");
+  }
+}
+
+/* ---------- Consulta ---------- */
+
 async function consultarAPI(){
   const dataFinalInput = $("dataFinal").value;
 
@@ -313,27 +490,37 @@ async function consultarAPI(){
 function processarDados(lista) {
   // Estrutura alinhada ao endpoint de receitasOrcadas
   dados = lista.map(item => ({
+    entidadeCodigo: String(item.entidadeCodigo ?? "").trim(),
+    entidadeNome: String(item.entidadeNome ?? "").trim(),
     contaCodigo: item.contaCodigo ? String(item.contaCodigo) : "",
     contaDescricao: item.contaDescricao ?? "",
     valorOrcado: item.valorOrcado ? numero(item.valorOrcado) : 0
   }));
 
+  renderizarFiltroEntidade();
   atualizarDashboard();
 }
 
 function aplicarFiltros(){
   const texto = $("filtroTexto").value.toLowerCase().trim();
+  const filtrarEntidade = entidadesSelecionadas.size > 0;
 
   dadosFiltrados = dados.filter(item => {
-    if (!texto) return true;
-    return item.contaCodigo.toLowerCase().includes(texto) || 
-           item.contaDescricao.toLowerCase().includes(texto);
+    const okTexto = !texto
+      || item.contaCodigo.toLowerCase().includes(texto)
+      || item.contaDescricao.toLowerCase().includes(texto);
+
+    const okEntidade = !filtrarEntidade || entidadesSelecionadas.has(item.entidadeNome);
+
+    return okTexto && okEntidade;
   });
 
   if (colunaOrdenacao) {
     aplicarOrdenacao();
   }
 }
+
+/* ---------- Ordenação ---------- */
 
 function ordenarPor(coluna) {
   if (colunaOrdenacao === coluna) {
@@ -360,30 +547,25 @@ function aplicarOrdenacao() {
     valA = String(valA ?? "").toLowerCase();
     valB = String(valB ?? "").toLowerCase();
 
-    if (direcaoOrdenacao === "asc") {
-      return valA.localeCompare(valB, "pt-BR");
-    } else {
-      return valB.localeCompare(valA, "pt-BR");
-    }
+    return direcaoOrdenacao === "asc"
+      ? valA.localeCompare(valB, "pt-BR")
+      : valB.localeCompare(valA, "pt-BR");
   });
 }
 
 function atualizarIconesOrdenacao() {
-  const colunas = ['contaCodigo', 'contaDescricao', 'valorOrcado'];
+  const colunas = ['entidadeNome', 'contaCodigo', 'contaDescricao', 'valorOrcado'];
 
   colunas.forEach(col => {
     const icon = $(`icon-${col}`);
     if (!icon) return;
 
     if (col === colunaOrdenacao) {
+      const numerico = typeof dadosFiltrados[0]?.[col] === "number";
       if (direcaoOrdenacao === "asc") {
-        icon.className = typeof dadosFiltrados[0]?.[col] === "number" 
-          ? "bi bi-sort-numeric-down" 
-          : "bi bi-sort-alpha-down";
+        icon.className = numerico ? "bi bi-sort-numeric-down" : "bi bi-sort-alpha-down";
       } else {
-        icon.className = typeof dadosFiltrados[0]?.[col] === "number" 
-          ? "bi bi-sort-numeric-down-alt" 
-          : "bi bi-sort-alpha-down-alt";
+        icon.className = numerico ? "bi bi-sort-numeric-down-alt" : "bi bi-sort-alpha-down-alt";
       }
     } else {
       icon.className = "bi bi-arrow-down-up small opacity-50";
@@ -391,11 +573,10 @@ function atualizarIconesOrdenacao() {
   });
 }
 
-function soma(campo){
-  return dadosFiltrados.reduce((total,item)=> total + numero(item[campo]), 0);
-}
+/* ---------- Dashboard ---------- */
 
 function atualizarDashboard(){
+  atualizarLabelEntidade();
   aplicarFiltros();
   atualizarCards();
   atualizarGrafico();
@@ -417,6 +598,7 @@ function atualizarCards(){
   $("totalReceitasBrutas").textContent = moeda(receitasBrutas);
   $("totalDeducoesReceita").textContent = moeda(deducoesReceita);
   $("totalContas").textContent = new Set(dadosFiltrados.map(item => item.contaCodigo).filter(Boolean)).size.toLocaleString("pt-BR");
+  $("totalEntidades").textContent = new Set(dadosFiltrados.map(item => item.entidadeNome).filter(Boolean)).size.toLocaleString("pt-BR");
   $("contadorTabela").textContent = `${dadosFiltrados.length.toLocaleString("pt-BR")} registros`;
 }
 
@@ -444,7 +626,12 @@ function atualizarGrafico(){
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        tooltip: { callbacks: { label: ctx => moeda(ctx.raw) } }
+        tooltip: {
+          callbacks: {
+            label: ctx => moeda(ctx.raw),
+            afterLabel: ctx => topReceitas[ctx.dataIndex]?.entidadeNome || ""
+          }
+        }
       }
     }
   });
@@ -454,6 +641,7 @@ function atualizarTabela(){
   const tbody = $("tbody");
   tbody.innerHTML = dadosFiltrados.map(item=>`
     <tr>
+      <td>${escapeHtml(item.entidadeNome)}</td>
       <td>${escapeHtml(item.contaCodigo)}</td>
       <td>${escapeHtml(item.contaDescricao)}</td>
       <td><strong>${moeda(item.valorOrcado)}</strong></td>
@@ -463,6 +651,8 @@ function atualizarTabela(){
 
 function limparFiltros(){
   $("filtroTexto").value = "";
+  entidadesSelecionadas.clear();
+  document.querySelectorAll(".chk-entidade").forEach(chk => chk.checked = false);
   colunaOrdenacao = "";
   direcaoOrdenacao = "asc";
   atualizarIconesOrdenacao();
@@ -475,10 +665,10 @@ function exportarCSV(){
     return;
   }
 
-  const cabecalho = ["Codigo Conta", "Descricao da Conta", "Valor Orcado"];
+  const cabecalho = ["Codigo Entidade", "Entidade", "Codigo Conta", "Descricao da Conta", "Valor Orcado"];
 
   const linhas = dadosFiltrados.map(item=>[
-    item.contaCodigo, item.contaDescricao, item.valorOrcado
+    item.entidadeCodigo, item.entidadeNome, item.contaCodigo, item.contaDescricao, item.valorOrcado
   ]);
 
   const csv = [cabecalho,...linhas]
@@ -495,6 +685,8 @@ function exportarCSV(){
   a.remove();
   URL.revokeObjectURL(url);
 }
+
+inicializarFiltroEntidade();
 
 // Leitor do arquivo JSON local
 $("inputJson").addEventListener("change", function(e) {
