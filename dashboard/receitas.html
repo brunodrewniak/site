@@ -6,7 +6,7 @@
 <title>Dashboard de Receitas Públicas | Campo Largo</title>
 
 <!-- Favicon: bi-graph-up -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='%230d6efd' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M0 0h1v15h15v1H0zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.75 3.207 10.604a.5.5 0 0 1-.707-.707l4-4a.5.5 0 0 1 .707 0l2.602 2.601 4.147-5.071a.5.5 0 0 1 .708-.07'/></svg>">  
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='%230d6efd' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M0 0h1v15h15v1H0zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.75 3.207 10.604a.5.5 0 0 1-.707-.707l4-4a.5.5 0 0 1 .707 0l2.602 2.601 4.147-5.071a.5.5 0 0 1 .708-.07'/></svg>">
 
 <!-- Bootstrap 5 & Icons -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -47,10 +47,8 @@ body{background:var(--fundo);font-family:system-ui,-apple-system,"Segoe UI",Robo
 .text-primary{color:var(--verde) !important}
 .text-bg-primary{background-color:var(--verde) !important}
 
-/* Estilos Customizados para o Filtro Multi-Seleção */
-.filtro-multi {
-  position: relative;
-}
+/* Filtro Multi-Seleção */
+.filtro-multi { position: relative; }
 .filtro-multi-btn {
   width: 100%;
   background: #fff;
@@ -88,11 +86,9 @@ body{background:var(--fundo);font-family:system-ui,-apple-system,"Segoe UI",Robo
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
   padding: 0.75rem;
   margin-top: 2px;
-  min-width: 280px;
+  min-width: 320px;
 }
-.filtro-multi-menu.show {
-  display: block;
-}
+.filtro-multi-menu.show { display: block; }
 .filtro-multi-acoes {
   display: flex;
   justify-content: space-between;
@@ -101,17 +97,9 @@ body{background:var(--fundo);font-family:system-ui,-apple-system,"Segoe UI",Robo
   padding-bottom: 0.5rem;
   border-bottom: 1px solid #dee2e6;
 }
-.filtro-multi-acoes a {
-  text-decoration: none;
-  color: var(--verde);
-}
-.filtro-multi-acoes a:hover {
-  text-decoration: underline;
-}
-.filtro-multi-lista {
-  max-height: 200px;
-  overflow-y: auto;
-}
+.filtro-multi-acoes a { text-decoration: none; color: var(--verde); }
+.filtro-multi-acoes a:hover { text-decoration: underline; }
+.filtro-multi-lista { max-height: 220px; overflow-y: auto; }
 .filtro-multi-item {
   display: flex;
   align-items: center;
@@ -120,10 +108,8 @@ body{background:var(--fundo);font-family:system-ui,-apple-system,"Segoe UI",Robo
   font-size: 0.85rem;
   cursor: pointer;
 }
-.filtro-multi-item label {
-  cursor: pointer;
-  line-height: 1.2;
-}
+.filtro-multi-item label { cursor: pointer; line-height: 1.2; }
+.filtro-vazio { font-size: .85rem; color: #6c757d; padding: .25rem 0; }
 </style>
 </head>
 
@@ -158,13 +144,6 @@ Consulta direta aos dados de receitas disponibilizados pelo Município de Campo 
 Aguardando consulta...
 </div>
 
-<!-- Alerta do FAPEN -->
-<div id="alertaFapen" class="alert alert-warning alert-dismissible fade show d-none" role="alert">
-  <i class="bi bi-exclamation-triangle-fill me-2"></i>
-  <strong>Aviso do FAPEN:</strong> A conta <code>4131101110000000000</code> (<em>Aluguéis e arrendamentos - principal</em>) está sendo contada com o Município.
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-</div>
-
 <div class="card mb-4">
 <div class="card-body">
 <h5 class="card-title mb-3">Período e filtros</h5>
@@ -181,27 +160,27 @@ Aguardando consulta...
 <input type="date" id="dataFinal" class="form-control" value="2026-12-31">
 </div>
 
-<div class="col-md-2">
-  <label class="form-label fw-semibold">Órgão</label>
+<div class="col-md-3">
+  <label class="form-label fw-semibold">Entidade</label>
   <div class="dropdown filtro-multi">
-    <button type="button" class="filtro-multi-btn" id="btnFiltroOrgao">
-      <span class="filtro-multi-label" id="labelFiltroOrgao">Todos</span>
+    <button type="button" class="filtro-multi-btn" id="btnFiltroEntidade">
+      <span class="filtro-multi-label" id="labelFiltroEntidade">Todas</span>
       <i class="bi bi-caret-down-fill small"></i>
     </button>
-    <div class="filtro-multi-menu" id="menuFiltroOrgao">
-      <input type="text" class="form-control form-control-sm mb-2" id="buscaFiltroOrgao" placeholder="Buscar órgão...">
+    <div class="filtro-multi-menu" id="menuFiltroEntidade">
+      <input type="text" class="form-control form-control-sm mb-2" id="buscaFiltroEntidade" placeholder="Buscar entidade...">
       <div class="filtro-multi-acoes">
-        <a href="#" id="linkTodasOrgao">Selecionar todos</a>
-        <a href="#" id="linkLimparOrgao">Limpar</a>
+        <a href="#" id="linkTodasEntidade">Selecionar todas</a>
+        <a href="#" id="linkLimparEntidade">Limpar</a>
       </div>
-      <div class="filtro-multi-lista" id="listaFiltroOrgao"></div>
+      <div class="filtro-multi-lista" id="listaFiltroEntidade"></div>
     </div>
   </div>
 </div>
 
-<div class="col-md-4">
+<div class="col-md-3">
 <label class="form-label fw-semibold">Descrição da conta</label>
-<input type="text" id="filtroConta" class="form-control" placeholder="Buscar por descrição da conta">
+<input type="text" id="filtroConta" class="form-control" placeholder="Buscar por descrição ou código">
 </div>
 
 <div class="col-md-2 d-flex align-items-end">
@@ -254,6 +233,15 @@ API utilizada: <code>campolargo.atende.net/api/WCPDadosAbertos/receitas</code>
 <div class="card-body">
 <div class="text-muted small">Registros</div>
 <div id="quantidade" class="valor">0</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-xl">
+<div class="card kpi h-100">
+<div class="card-body">
+<div class="text-muted small">Entidades</div>
+<div id="entidadesDistintas" class="valor">0</div>
 </div>
 </div>
 </div>
@@ -314,6 +302,7 @@ API utilizada: <code>campolargo.atende.net/api/WCPDadosAbertos/receitas</code>
 <table class="table table-hover table-sm align-middle">
 <thead class="table-dark">
 <tr>
+<th onclick="ordenarPor('entidadeNome')">Entidade <i id="icon-entidadeNome" class="bi bi-arrow-down-up small"></i></th>
 <th onclick="ordenarPor('contaCodigo')">Código Conta <i id="icon-contaCodigo" class="bi bi-arrow-down-up small"></i></th>
 <th onclick="ordenarPor('contaDescricao')">Descrição da Conta <i id="icon-contaDescricao" class="bi bi-arrow-down-up small"></i></th>
 <th onclick="ordenarPor('valorArrecadado')">Valor Arrecadado <i id="icon-valorArrecadado" class="bi bi-arrow-down-up small"></i></th>
@@ -341,35 +330,13 @@ Dados provenientes da API de Dados Abertos do município.
 <script>
 const API_URL = "https://campolargo.atende.net/api/WCPDadosAbertos/receitas";
 
-const OPCOES_ORGAOS = [
-  { id: "FAPEN", nome: "INSTITUTO DE APOSENTADORIAS E PENSÕES DE CAMPO LARGO - PR (FAPEN)" },
-  { id: "EXECUTIVO", nome: "PODER EXECUTIVO MUNICIPAL DE CAMPO LARGO - PR" }
-];
-
-const CONTAS_FAPEN = new Set([
-  "4121501110000000000",
-  "4121501210000000000",
-  "4121501310000000000",
-  "4121501410000000000",
-  "4121502110000000000",
-  "4131102110000000000",
-  "4132104010100000000",
-  "4132104010200000000",
-  "4132104010500000000",
-  "4132104010700000000",
-  "4199903010000000000",
-  "4721502110000000000",
-  "4721502210000000000",
-  "4721502260000000000",
-  "4721551110000000000",
-  "4721551120000000000",
-  "4799901010000000000",
-  "9132104010100000000"
-]);
-
 let dados = [];
 let dadosFiltrados = [];
 let graficos = {};
+
+// Entidades (campo entidadeNome do JSON) e seleção atual do filtro
+let entidadesDisponiveis = [];
+let entidadesSelecionadas = new Set();
 
 let colunaOrdenacao = "";
 let direcaoOrdenacao = "asc";
@@ -424,75 +391,93 @@ function mostrarLoading(sim){
   $("loading").classList.toggle("d-none",!sim);
 }
 
-function inicializarFiltroOrgao() {
-  const lista = $("listaFiltroOrgao");
-  lista.innerHTML = "";
+/* ---------- Filtro multi-seleção de Entidade ---------- */
 
-  OPCOES_ORGAOS.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "filtro-multi-item";
-    div.innerHTML = `
-      <input type="checkbox" class="form-check-input chk-orgao" id="chk_${item.id}" value="${item.id}">
-      <label for="chk_${item.id}">${item.nome}</label>
-    `;
-    lista.appendChild(div);
-  });
-
-  $("btnFiltroOrgao").addEventListener("click", (e) => {
+function inicializarFiltroEntidade() {
+  $("btnFiltroEntidade").addEventListener("click", (e) => {
     e.stopPropagation();
-    $("menuFiltroOrgao").classList.toggle("show");
+    $("menuFiltroEntidade").classList.toggle("show");
   });
 
   document.addEventListener("click", (e) => {
-    if (!e.target.closest("#menuFiltroOrgao") && !e.target.closest("#btnFiltroOrgao")) {
-      $("menuFiltroOrgao").classList.remove("show");
+    if (!e.target.closest("#menuFiltroEntidade") && !e.target.closest("#btnFiltroEntidade")) {
+      $("menuFiltroEntidade").classList.remove("show");
     }
   });
 
-  $("buscaFiltroOrgao").addEventListener("input", (e) => {
+  $("buscaFiltroEntidade").addEventListener("input", (e) => {
     const termo = e.target.value.toLowerCase();
-    document.querySelectorAll("#listaFiltroOrgao .filtro-multi-item").forEach(item => {
-      const texto = item.textContent.toLowerCase();
-      item.style.display = texto.includes(termo) ? "flex" : "none";
+    document.querySelectorAll("#listaFiltroEntidade .filtro-multi-item").forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(termo) ? "flex" : "none";
     });
   });
 
-  $("linkTodasOrgao").addEventListener("click", (e) => {
+  $("linkTodasEntidade").addEventListener("click", (e) => {
     e.preventDefault();
-    document.querySelectorAll(".chk-orgao").forEach(chk => chk.checked = true);
+    entidadesSelecionadas = new Set(entidadesDisponiveis);
+    document.querySelectorAll(".chk-entidade").forEach(chk => chk.checked = true);
     atualizarDashboard();
   });
 
-  $("linkLimparOrgao").addEventListener("click", (e) => {
+  $("linkLimparEntidade").addEventListener("click", (e) => {
     e.preventDefault();
-    document.querySelectorAll(".chk-orgao").forEach(chk => chk.checked = false);
+    entidadesSelecionadas.clear();
+    document.querySelectorAll(".chk-entidade").forEach(chk => chk.checked = false);
     atualizarDashboard();
   });
 
-  lista.addEventListener("change", (e) => {
-    if (e.target.classList.contains("chk-orgao")) {
+  $("listaFiltroEntidade").addEventListener("change", (e) => {
+    if (e.target.classList.contains("chk-entidade")) {
+      const nome = e.target.dataset.nome;
+      if (e.target.checked) entidadesSelecionadas.add(nome);
+      else entidadesSelecionadas.delete(nome);
       atualizarDashboard();
     }
   });
 }
 
-function obterOrgaosSelecionados() {
-  return Array.from(document.querySelectorAll(".chk-orgao:checked")).map(c => c.value);
+// Reconstrói a lista de opções a partir dos nomes de entidade presentes nos dados
+function renderizarFiltroEntidade() {
+  entidadesDisponiveis = [...new Set(dados.map(d => d.entidadeNome).filter(n => n !== ""))]
+    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+  // descarta seleções que não existem mais nos dados
+  entidadesSelecionadas = new Set([...entidadesSelecionadas].filter(n => entidadesDisponiveis.includes(n)));
+
+  const lista = $("listaFiltroEntidade");
+  if (!entidadesDisponiveis.length) {
+    lista.innerHTML = '<div class="filtro-vazio">Nenhuma entidade encontrada.</div>';
+    return;
+  }
+
+  lista.innerHTML = entidadesDisponiveis.map((nome, i) => `
+    <div class="filtro-multi-item">
+      <input type="checkbox" class="form-check-input chk-entidade" id="chk_ent_${i}"
+             data-nome="${escapeHtml(nome)}" ${entidadesSelecionadas.has(nome) ? "checked" : ""}>
+      <label for="chk_ent_${i}">${escapeHtml(nome)}</label>
+    </div>
+  `).join("");
+
+  $("buscaFiltroEntidade").value = "";
 }
 
-function atualizarLabelOrgao() {
-  const selecionados = obterOrgaosSelecionados();
-  const label = $("labelFiltroOrgao");
+function atualizarLabelEntidade() {
+  const label = $("labelFiltroEntidade");
+  const qtd = entidadesSelecionadas.size;
 
-  if (selecionados.length === 0 || selecionados.length === OPCOES_ORGAOS.length) {
-    label.textContent = "Todos";
-  } else if (selecionados.length === 1) {
-    if (selecionados[0] === "FAPEN") label.textContent = "FAPEN";
-    if (selecionados[0] === "EXECUTIVO") label.textContent = "Poder Executivo";
+  if (qtd === 0 || qtd === entidadesDisponiveis.length) {
+    label.textContent = "Todas";
+    label.title = "";
+  } else if (qtd === 1) {
+    label.textContent = [...entidadesSelecionadas][0];
+    label.title = label.textContent;
   } else {
-    label.textContent = `${selecionados.length} selecionados`;
+    label.textContent = `${qtd} selecionadas`;
+    label.title = [...entidadesSelecionadas].join("\n");
   }
 }
+
+/* ---------- Consulta ---------- */
 
 async function consultarAPI(){
   const inicio = $("dataInicial").value;
@@ -542,47 +527,37 @@ async function consultarAPI(){
 
 function processarDados(lista) {
   dados = lista.map(item => ({
+    entidadeCodigo: String(item.entidadeCodigo ?? "").trim(),
+    entidadeNome: String(item.entidadeNome ?? "").trim(),
     contaCodigo: String(item.contaCodigo ?? "").trim(),
     contaDescricao: item.contaDescricao ?? "",
     valorArrecadado: numero(item.valorArrecadado)
   }));
 
+  renderizarFiltroEntidade();
   atualizarDashboard();
 }
 
 function aplicarFiltros(){
   const conta = $("filtroConta").value.toLowerCase().trim();
-  const selecionados = obterOrgaosSelecionados();
-
-  const fapenAtivo = selecionados.includes("FAPEN");
-  const executivoAtivo = selecionados.includes("EXECUTIVO");
-
-  // Alerta exibido EXCLUSIVAMENTE se FAPEN for o único selecionado
-  const exibeAlertaFapen = fapenAtivo && selecionados.length === 1;
-  $("alertaFapen").classList.toggle("d-none", !exibeAlertaFapen);
+  const filtrarEntidade = entidadesSelecionadas.size > 0;
 
   dadosFiltrados = dados.filter(item => {
     const okConta = !conta
       || String(item.contaDescricao).toLowerCase().includes(conta)
       || String(item.contaCodigo).toLowerCase().includes(conta);
 
-    let okOrgao = true;
+    const okEntidade = !filtrarEntidade || entidadesSelecionadas.has(item.entidadeNome);
 
-    if (selecionados.length === 1) {
-      if (fapenAtivo) {
-        okOrgao = CONTAS_FAPEN.has(item.contaCodigo);
-      } else if (executivoAtivo) {
-        okOrgao = !CONTAS_FAPEN.has(item.contaCodigo);
-      }
-    }
-
-    return okConta && okOrgao;
+    return okConta && okEntidade;
   });
 
   if (colunaOrdenacao) {
     aplicarOrdenacao();
   }
 }
+
+/* ---------- Ordenação ---------- */
 
 function ordenarPor(coluna) {
   if (colunaOrdenacao === coluna) {
@@ -609,30 +584,25 @@ function aplicarOrdenacao() {
     valA = String(valA ?? "").toLowerCase();
     valB = String(valB ?? "").toLowerCase();
 
-    if (direcaoOrdenacao === "asc") {
-      return valA.localeCompare(valB, "pt-BR");
-    } else {
-      return valB.localeCompare(valA, "pt-BR");
-    }
+    return direcaoOrdenacao === "asc"
+      ? valA.localeCompare(valB, "pt-BR")
+      : valB.localeCompare(valA, "pt-BR");
   });
 }
 
 function atualizarIconesOrdenacao() {
-  const colunas = ['contaCodigo', 'contaDescricao', 'valorArrecadado'];
+  const colunas = ['entidadeNome', 'contaCodigo', 'contaDescricao', 'valorArrecadado'];
 
   colunas.forEach(col => {
     const icon = $(`icon-${col}`);
     if (!icon) return;
 
     if (col === colunaOrdenacao) {
+      const numerico = typeof dadosFiltrados[0]?.[col] === "number";
       if (direcaoOrdenacao === "asc") {
-        icon.className = typeof dadosFiltrados[0]?.[col] === "number" 
-          ? "bi bi-sort-numeric-down" 
-          : "bi bi-sort-alpha-down";
+        icon.className = numerico ? "bi bi-sort-numeric-down" : "bi bi-sort-alpha-down";
       } else {
-        icon.className = typeof dadosFiltrados[0]?.[col] === "number" 
-          ? "bi bi-sort-numeric-down-alt" 
-          : "bi bi-sort-alpha-down-alt";
+        icon.className = numerico ? "bi bi-sort-numeric-down-alt" : "bi bi-sort-alpha-down-alt";
       }
     } else {
       icon.className = "bi bi-arrow-down-up small opacity-50";
@@ -640,12 +610,14 @@ function atualizarIconesOrdenacao() {
   });
 }
 
+/* ---------- Dashboard ---------- */
+
 function soma(campo){
   return dadosFiltrados.reduce((total,item)=> total + numero(item[campo]), 0);
 }
 
 function atualizarDashboard(){
-  atualizarLabelOrgao();
+  atualizarLabelEntidade();
   aplicarFiltros();
   atualizarCards();
   atualizarGraficos();
@@ -656,9 +628,11 @@ function atualizarCards(){
   const total = soma("valorArrecadado");
   const qtd = dadosFiltrados.length;
   const contasDistintas = new Set(dadosFiltrados.map(item=>item.contaCodigo).filter(v=>v!=="")).size;
+  const entidadesDistintas = new Set(dadosFiltrados.map(item=>item.entidadeNome).filter(v=>v!=="")).size;
 
   $("totalArrecadado").textContent = moeda(total);
   $("quantidade").textContent = qtd.toLocaleString("pt-BR");
+  $("entidadesDistintas").textContent = entidadesDistintas.toLocaleString("pt-BR");
   $("contasDistintas").textContent = contasDistintas.toLocaleString("pt-BR");
   $("ticketMedio").textContent = moeda(qtd ? total / qtd : 0);
   $("contadorTabela").textContent = `${qtd.toLocaleString("pt-BR")} registros`;
@@ -727,6 +701,7 @@ function atualizarTabela(){
   const tbody = $("tbody");
   tbody.innerHTML = dadosFiltrados.map(item=>`
     <tr>
+      <td>${escapeHtml(item.entidadeNome)}</td>
       <td>${escapeHtml(item.contaCodigo)}</td>
       <td>${escapeHtml(item.contaDescricao)}</td>
       <td><strong>${moeda(item.valorArrecadado)}</strong></td>
@@ -736,7 +711,8 @@ function atualizarTabela(){
 
 function limparFiltros(){
   $("filtroConta").value = "";
-  document.querySelectorAll(".chk-orgao").forEach(chk => chk.checked = false);
+  entidadesSelecionadas.clear();
+  document.querySelectorAll(".chk-entidade").forEach(chk => chk.checked = false);
   colunaOrdenacao = "";
   direcaoOrdenacao = "asc";
   atualizarIconesOrdenacao();
@@ -749,10 +725,10 @@ function exportarCSV(){
     return;
   }
 
-  const cabecalho = ["Codigo Conta","Descricao da Conta","Valor Arrecadado"];
+  const cabecalho = ["Codigo Entidade","Entidade","Codigo Conta","Descricao da Conta","Valor Arrecadado"];
 
   const linhas = dadosFiltrados.map(item=>[
-    item.contaCodigo, item.contaDescricao, item.valorArrecadado
+    item.entidadeCodigo, item.entidadeNome, item.contaCodigo, item.contaDescricao, item.valorArrecadado
   ]);
 
   const csv = [cabecalho,...linhas]
@@ -770,7 +746,7 @@ function exportarCSV(){
   URL.revokeObjectURL(url);
 }
 
-inicializarFiltroOrgao();
+inicializarFiltroEntidade();
 
 $("inputJson").addEventListener("change", function(e) {
   const file = e.target.files[0];
