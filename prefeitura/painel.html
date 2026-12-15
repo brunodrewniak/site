@@ -492,6 +492,8 @@ const API_RECEITAS = "https://campolargo.atende.net/api/WCPDadosAbertos/receitas
 const ORGAO_FILTRO = "PODER EXECUTIVO MUNICIPAL DE CAMPO LARGO - PR";
 const normTxt = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim().toUpperCase();
 const soExecutivo = lista => lista.filter(i => normTxt(i.orgaoDescricao) === normTxt(ORGAO_FILTRO));
+const ENTIDADE_RECEITA = "MUNICIPIO DE CAMPO LARGO";
+const soEntidadeReceita = lista => lista.filter(i => normTxt(i.entidadeNome) === normTxt(ENTIDADE_RECEITA));
 const CLIMA_URL = "https://api.open-meteo.com/v1/forecast?latitude=-25.4595&longitude=-49.5279&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=4&timezone=America%2FSao_Paulo";
 const REFRESH_DADOS_MIN  = 10;   // empenhado/liquidado/pago + receita do mês e anual (juntos)
 const REFRESH_ORCADO_MIN = 60;   // orçado da despesa e orçado da receita
@@ -626,7 +628,7 @@ async function apiGet(url, tentativas=API_TENTATIVAS){
 }
 
 /* Cache local (localStorage): meses encerrados não mudam a cada atualização → evita novas requisições e o HTTP 429 */
-const CACHE_PREFIXO = 'fzcl3:';
+const CACHE_PREFIXO = 'fzcl4:';
 const _velhos = new Set();   // chaves em que a consulta falhou e o cache antigo foi usado
 const velhoCom = (...pref) => [..._velhos].some(k => pref.some(p => k.startsWith(p)));
 function cacheGet(k, ttl, ignoraTtl){ try{ const o = JSON.parse(localStorage.getItem(CACHE_PREFIXO+k)); if(o && (ignoraTtl || Date.now()-o.t < ttl)) return o.v; }catch(e){} return null; }
@@ -690,13 +692,13 @@ async function consultarReceitaOrcada(){
   try{ retorno = await tenta(new Date(ano,11,31)); }
   catch(e){ console.warn('receitasOrcadas com 31/12 falhou; tentando a data de hoje', e); retorno = await tenta(limitaHoje(new Date(ano,11,31))); }
   const json = { retorno };
-  return liquida(json.retorno, 'valorOrcado');
+  return liquida(soEntidadeReceita(json.retorno), 'valorOrcado');
   });
 }
 
 /* Receitas (mesmo endpoint do receitas.html): valores totais */
 async function consultarReceitas(ini, fim){
-  return await apiPeriodo(API_RECEITAS, ini, fim);
+  return soEntidadeReceita(await apiPeriodo(API_RECEITAS, ini, fim));
 }
 
 /* Busca mês a mês (Jan..mês atual): total do mês + composição por código de conta */
